@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Event Navbar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+<style>
+    /* styles.css */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #f5f5f5;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #470841; /* Purple */
+  padding: 0.8rem 2rem;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-size: 1.6rem;
+  color: white;
+  font-weight: 600;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #00ff7f; /* Green hover */
+}
+
+.right-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background-color: #470841;
+  border-radius: 20px;
+  padding: 0.2rem 0.6rem;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  padding: 0.4rem;
+  border-radius: 20px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  color: #6a0dad;
+}
+
+.search-box input::placeholder {
+  color: #470841;
+}
+
+.search-box .icon {
+  color: #6a0dad;
+  margin-left: 0.4rem;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.search-box .icon:hover {
+  color: #00ff7f;
+}
+
+.icon {
+  font-size: 1.2rem;
+  color: white;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.icon:hover {
+  color: #00ff7f;
+}
+
+/* 📱 Responsive Design */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  .right-section {
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+
+  .search-box input {
+    width: 100%;
+  }
+}
+.logo img {
+  height: 150px;
+  width: 150px;
+  object-fit: contain;
+  background-color: transparent;
+}
+
+/* Footer Container */
+.footer {
+  background-color: #470841;
+  color: white;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  font-family: 'Segoe UI', sans-serif;
+  overflow-x: auto;
+}
+
+/* Horizontal Layout */
+.footer-content {
+  display: flex;
+  flex-direction: row;
+  gap: 70px;
+  flex-wrap: nowrap;
+  width: 100%;
+  max-width: 1400px;
+}
+
+/* Logo & Photo */
+.footer-logo img,
+.footer-photo img {
+  width: 100px;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* Section Headings */
+.footer-nav h3,
+.footer-services h3,
+.footer-contact h3,
+.footer-social h3 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  color: #ffb6f2;
+}
+
+/* Lists */
+.footer-nav ul,
+.footer-services ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-nav li,
+.footer-services li {
+  margin: 6px 0;
+}
+
+.footer-nav a {
+  color: white;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-nav a:hover {
+  color: #ffb6f2;
+}
+
+/* Contact Section */
+.footer-contact p {
+  margin: 8px 0;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.contact-subtitle {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #ffb6f2;
+  margin-bottom: 10px;
+}
+
+/* Social Media Icons */
+.footer-social .social-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+  align-items: center;
+}
+
+.footer-social img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.footer-social img:hover {
+  transform: scale(1.1);
+}
+
+/* Responsive Fallback */
+@media (max-width: 1024px) {
+  .footer {
+    flex-wrap: wrap;
+    text-align: center;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    align-items: center;
+    gap: 70px;
+  }
+
+  .footer-social .social-row {
+    justify-content: center;
+  }
+}
+.banner {
+  background-image: url('hban.jpg'); /* Replace with your image */
+  background-size: cover;
+  background-position: center;
+  height: 300px;
+  position: relative;
+  padding: 40px;
+}
+
+/* Line-by-line poetic text */
+.banner-text {
+  position: absolute;
+  top: 20px;
+  left: 40px;
+  color: white;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.banner-text p {
+  margin: 0;
+}
+
+/* Top-right button */
+.book-call-btn {
+  position: absolute;
+  top: 40px;
+  right: 40px;
+  background-color: white;
+  color: black;
+  padding: 12px 24px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.book-call-btn:hover {
+  background-color: #f0f0f0;
+}
+
+.partners-section {
+  text-align: center;
+  padding: 40px 20px;
+  background-color: #f9f9f9;
+}
+
+.partners-heading {
+  font-size: 2rem;
+  color: #3D0A2F;
+  margin-bottom: 30px;
+}
+
+.partners-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 80px;
+  margin-bottom: 30px;
+}
+
+.partner-card {
+  width: 120px;
+  text-align: center;
+}
+
+.partner-card img {
+  width: 70%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.partner-card p {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: #3D0A2F;
+  font-weight: 500;
+}
+
+.funner-section {
+  padding: 60px 20px;
+  background-color: #fff;
+  text-align: center;
+}
+
+.funner-heading {
+  font-size: 2.4rem;
+  color: #3D0A2F;
+  margin-bottom: 60px;
+  font-weight: 600;
+}
+
+/* Grid Layout */
+.funner-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 85px;
+  align-items: start;
+  justify-content: center;
+}
+
+/* Column Containers */
+.funner-left,
+.funner-right {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.funner-center {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  align-items: center;
+}
+
+/* Text Cards */
+.text-card {
+  background-color: #e6b7e6;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 4px 12px rgb(90, 87, 87);
+  text-align: left;
+  transition: transform 0.3s ease;
+}
+
+.text-card:hover {
+  transform: translateY(-4px);
+}
+
+.text-card h3 {
+  font-size: 1.2rem;
+  color: #3D0A2F;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.text-card p {
+  font-size: 0.95rem;
+  color: #3D0A2F;
+  line-height: 1.6;
+}
+
+/* Image Cards */
+.image-card img {
+  width: 350px;
+  height: 350px;
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* Oval and Square Styles */
+.image-card.oval img {
+  border-radius: 80% / 60%;
+}
+
+.image-card.square img {
+  border-radius: 60px;
+}
+
+/* Responsive Tweaks */
+@media (max-width: 960px) {
+  .funner-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .funner-left,
+  .funner-center,
+  .funner-right {
+    align-items: center;
+  }
+
+  .text-card {
+    max-width: 500px;
+  }
+}
+
+.moment-section {
+  padding: 60px 20px;
+  background-color: #fff;
+  text-align: center;
+}
+
+.moment-heading {
+  font-size: 2rem;
+  color: #3D0A2F;
+  margin-bottom: 50px;
+  font-weight: 600;
+}
+
+/* Row Layout */
+.moment-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 80px;
+  margin-bottom: 40px;
+}
+
+/* Card Styling */
+.moment-card {
+  width: 180px;
+  text-align: center;
+}
+
+.moment-card img {
+  width: 100%;
+  height: 70%;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.moment-card p {
+  margin-top: 10px;
+  font-size: 0.95rem;
+  color: #3D0A2F;
+  font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .moment-card {
+    width: 45%;
+  }
+
+  .moment-row {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .moment-card {
+    width: 100%;
+  }
+}
+.legacy-section {
+  padding: 60px 20px;
+  background-color: #fff;
+  text-align: center;
+}
+
+.legacy-heading {
+  font-size: 2rem;
+  color: #3D0A2F;
+  margin-bottom: 50px;
+  font-weight: 600;
+}
+
+/* Row Layout */
+.legacy-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 50px;
+}
+
+/* Card Styling */
+.legacy-card {
+  width: 180px;
+  text-align: center;
+}
+
+.legacy-card img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.legacy-card p {
+  margin-top: 10px;
+  font-size: 0.95rem;
+  color: #3D0A2F;
+  font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .legacy-card {
+    width: 45%;
+  }
+
+  .legacy-row {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .legacy-card {
+    width: 100%;
+  }
+}
+/* Section Styling */
+.legacy-grid-section {
+  padding: 60px 20px;
+  background-color: #fff;
+  text-align: center;
+}
+
+.legacy-grid-heading {
+  font-size: 2.5rem;
+  color: #3D0A2F;
+  margin-bottom: 50px;
+  font-weight: 700;
+}
+
+/* Grid Container */
+.legacy-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(3, 200px);
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Card Styling */
+.grid-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+/* Grid Positioning */
+
+/* item1: merge first column across all rows */
+.item1 {
+  grid-column: 1 / 2;
+  grid-row: 1 / 4;
+}
+
+/* item2: column 2, row 1 */
+.item2 {
+  grid-column: 2 / 3;
+  grid-row: 1 / 2;
+}
+
+/* item4: column 2, row 2 */
+.item4 {
+  grid-column: 2 / 3;
+  grid-row: 2 / 3;
+}
+
+/* item5: column 2, row 3 */
+.item5 {
+  grid-column: 2 / 3;
+  grid-row: 3 / 4;
+}
+
+/* item3: merge columns 3–4 in row 1 */
+.item3 {
+  grid-column: 3 / 5;
+  grid-row: 1 / 2;
+}
+
+/* item6: merge rows 2–3 in column 3 */
+.item6 {
+  grid-column: 3 / 4;
+  grid-row: 2 / 4;
+}
+
+/* item7: column 4, row 2 */
+.item7 {
+  grid-column: 4 / 5;
+  grid-row: 2 / 3;
+}
+
+/* item8: merge rows 1–2 in column 5 */
+.item8 {
+  grid-column: 5 / 6;
+  grid-row: 1 / 3;
+}
+
+/* item9: merge columns 4–5 in row 3 */
+.item9 {
+  grid-column: 4 / 6;
+  grid-row: 3 / 4;
+}
+
+/* Responsive Layout */
+@media (max-width: 768px) {
+  .legacy-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto;
+  }
+
+  .grid-item {
+    grid-column: auto !important;
+    grid-row: auto !important;
+    height: 200px;
+  }
+}
+
+/* Section Styling */
+.celebration-section {
+  padding: 60px 20px;
+  background-color: #ffffff;
+  text-align: center;
+}
+
+/* Heading Styling */
+.celebration-heading {
+  font-size: 2rem;
+  color: #3D0A2F;
+  margin-bottom: 40px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+/* Grid Layout */
+.celebration-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Card Styling */
+.celebration-card {
+  background-color: #d8bcdf;
+  border-radius: 16px;
+  padding: 20px 20px 30px 20px;
+  position: relative;
+  text-align: left;
+  box-shadow: 4px 12px rgba(14, 13, 13, 0.06);
+}
+
+/* Corner Image */
+.card-image {
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* Content Styling */
+.card-content {
+  margin-top: 60px;
+  color: #3D0A2F;
+}
+
+.card-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.card-text {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .celebration-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card-image {
+    top: -15px;
+    left: -15px;
+    width: 60px;
+    height: 60px;
+  }
+
+  .card-content {
+    margin-top: 50px;
+  }
+}
+/* Section background and text styling */
+.faq-section {
+  background-color: white; /* Light purple */
+  padding: 3rem 1rem;
+  text-align: center;
+  color: #3D0A2F;
+}
+
+/* Title styling */
+.faq-title {
+  font-size: 2rem;
+  line-height: 1.4;
+  margin-bottom: 2rem;
+  font-weight: bold;
+}
+
+/* FAQ container layout */
+.faq-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 990px;
+  margin: 0 auto;
+}
+
+/* Individual FAQ card */
+.faq-card {
+  background-color: #cca8c4;
+  border-radius: 8px;
+  padding: 1rem;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+/* Question layout */
+.faq-question {
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  justify-content: left;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.1rem;
+}
+
+/* Toggle button styling */
+.toggle-btn {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  color: #3D0A2F;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* Answer hidden by default */
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+  font-weight: normal;
+  margin-top: 1rem;
+}
+
+/* Reveal answer when active */
+.faq-card.active .faq-answer {
+  max-height: 300px; /* Adjust based on content */
+}
+</style>
+</head>
+<body>
+  <nav class="navbar">
+       <div class="logo">
+  <img src="logo.png" alt="FUNNER EVENTS Logo" />
+</div>
+    <ul class="nav-links">
+     <li><a href="home.html">Home</a></li>
+      <li><a href="event.html">Events</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="become.html">Become a Vendor</a></li>
+      <li><a href="Cont.html">Contact Us</a></li>
+    </ul>
+    <div class="right-section">
+      <div class="search-box">
+        <input type="text" placeholder="Search..." />
+        <span class="icon">🔍</span>
+      </div>
+<a href="acc.html">
+  <span class="icon">👤</span>
+</a>            
+  </div>
+  </nav>
+  <br>
+  <section class="banner">
+  <div class="banner-text">
+    <p>Crafting</p>
+    <p>Moments</p>
+    <p>Creating</p>
+    <p>Memories....</p>
+  </div>
+  <a href="#" class="book-call-btn">Book a Call</a>
+</section>
+
+<section class="partners-section">
+  <h2 class="partners-heading">"Crafting Excellence with Our Trusted Partners"</h2>
+
+  <div class="partners-grid first-row">
+    <!-- First row: 7 items -->
+    <div class="partner-card"><img src="h1.jpg" alt="Partner 1"><p>Beauty</p></div>
+    <div class="partner-card"><img src="h2.jpg" alt="Partner 2"><p>Saloon</p></div>
+    <div class="partner-card"><img src="h3.jpg" alt="Partner 3"><p>Catering</p></div>
+    <div class="partner-card"><img src="h4.jpg" alt="Partner 4"><p>Transportation</p></div>
+    <div class="partner-card"><img src="h5.jpg" alt="Partner 5"><p>Florist</p></div>
+    <div class="partner-card"><img src="h6.jpg" alt="Partner 6"><p>Officiants</p></div>
+  </div>
+
+  <div class="partners-grid second-row">
+    <!-- Second row: 5 items -->
+     <div class="partner-card"><img src="h7.png" alt="Partner 7"><p>Rental</p></div>
+    <div class="partner-card"><img src="h8.jpg" alt="Partner 8"><p>Venues</p></div>
+    <div class="partner-card"><img src="h9.jpg" alt="Partner 9"><p>Photography</p></div>
+    <div class="partner-card"><img src="h10.jpg" alt="Partner 10"><p>Jewellery</p></div>
+    <div class="partner-card"><img src="h11.jpg" alt="Partner 11"><p>Cake</p></div>
+  </div>
+</section>
+
+<section class="funner-section">
+  <h2 class="funner-heading">Why Work with Funner.</h2>
+
+  <div class="funner-grid">
+    <!-- Left Column: 3 cards -->
+    <div class="funner-left">
+      <div class="text-card"><h3>Experience That Speaks Volumes</h3><p>With years of hands-on experience in managing corporation events, wedding, festivals, and private parties, we know what it takes to turn any vision into seamless and unforgettable reality.</p></div>
+      <div class="text-card"><h3>End-to-End Service</h3><p>From concept to cleanup, we handle everything. Our all-inclusive event management services cover planning, logistics, vendor coordination, on-site management, and more-so you can relax and enjoy the moment.</p></div>
+      <div class="text-card"><h3>Reliable Team of Professionals</h3><p>Our team is made up of passionate planners, creative designers, and logistical expert dedicate to executing flawless events. We pride ourselves on professionalism, punctuality, and clear communication</p></div>
+    </div>
+
+    <!-- Center Column: 2 image cards -->
+    <div class="funner-center">
+      <div class="image-card oval"><img src="o1.jpg" alt="Oval Image"></div>
+      <div class="image-card square"><img src="sq1.jpg" alt="Square Image"></div>
+    </div>
+
+    <!-- Right Column: 3 cards -->
+    <div class="funner-right">
+      <div class="text-card"><h3>Creative & Customized Solutions</h3><p>No two events are the same. We work closely with our clients to design tailored experiences that reflect their goals, themes, and budgets-down to the smallest details.</p></div>
+      <div class="text-card"><h3>Proven Track Record</h3><p>With a portfolio of successful events and glowing clients testimonials, we've earned a reputation for exceeding expectations and delivering memorable experience every time.</p></div>
+      <div class="text-card"><h3>Stress-Free Execution</h3><p>Let us take the pressure off. We manage the chaos behind the scenes, so you can focus on what matters most-your guests and your occasion.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="moment-section">
+  <h2 class="moment-heading">Moment That We Create, Where Every Details Tells a Story</h2>
+
+  <!-- First Row: 4 cards -->
+  <div class="moment-row">
+    <div class="moment-card"><img src="ce1.jpg" alt="Moment 1"><p>Corporate Event</p></div>
+    <div class="moment-card"><img src="we2.jfif" alt="Moment 2"><p>Wedding Event</p></div>
+    <div class="moment-card"><img src="se3.jpeg" alt="Moment 3"><p>Sport Event</p></div>
+    <div class="moment-card"><img src="re4.jpg" alt="Moment 4"><p>Religious Festive Event</p></div>
+  </div>
+
+  <!-- Second Row: 3 cards -->
+  <div class="moment-row">
+    <div class="moment-card"><img src="ee5.jpg" alt="Moment 5"><p>Entertainment Event</p></div>
+    <div class="moment-card"><img src="te6.jpg" alt="Moment 6"><p>Technology Event</p></div>
+    <div class="moment-card"><img src="be7.jpg" alt="Moment 7"><p>Exclusive Balloon Event</p></div>
+  </div>
+</section>
+
+<section class="legacy-section">
+  <h2 class="legacy-heading">Legacy of Memorable Moments</h2>
+
+  <div class="legacy-row">
+    <div class="legacy-card"><img src="event1.jpg" alt="Moment 1"><p><b>1500+</b></p><p>Events Done</p></div>
+    <div class="legacy-card"><img src="happy.jpg" alt="Moment 2"><p><b>600+</b></p><p>Happy Clients</p></div>
+    <div class="legacy-card"><img src="wed.jpg" alt="Moment 3"><p><b>200+</b></p><p>Wedding Event Done</p></div>
+    <div class="legacy-card"><img src="cce.png" alt="Moment 4"><p><b>260+</b></p><p>Corporate Event Done </p></div>
+    <div class="legacy-card"><img src="happyem.jpg" alt="Moment 5"><p><b>200+</b></p><p>Happy Employees</p></div>
+  </div>
+</section>
+
+<section class="legacy-grid-section">
+  <h2 class="legacy-grid-heading">Legacy of Memorable Moments</h2>
+
+  <div class="legacy-grid">
+    <div class="grid-item item1"><img src="l1.jpg" alt="Image 1"></div>
+    <div class="grid-item item2"><img src="l2.jpg" alt="Image 2"></div>
+    <div class="grid-item item3"><img src="l5.jpg" alt="Image 3"></div>
+    <div class="grid-item item4"><img src="l4.jpg" alt="Image 4"></div>
+    <div class="grid-item item5"><img src="l3.jpg" alt="Image 5"></div>
+    <div class="grid-item item6"><img src="l6.jpg" alt="Image 6"></div>
+    <div class="grid-item item7"><img src="l7.jpg" alt="Image 7"></div>
+    <div class="grid-item item8"><img src="l8.jfif" alt="Image 8"></div>
+    <div class="grid-item item9"><img src="l9.jpg" alt="Image 9"></div>
+  </div>
+</section>
+
+<section class="celebration-section">
+  <h2 class="celebration-heading">
+    <span>Voices of Celebration, Powered by Us</span><br>
+    <span>Because Happy Client our Best Achievement</span>
+  </h2>
+
+  <div class="celebration-grid">
+    <div class="celebration-card">
+      <img src="cl1.jpg" alt="Client 1" class="card-image">
+      <div class="card-content">
+        <h3 class="card-title">Amazing Experience</h3>
+        <p class="card-text">Working with your team was seamless and joyful. Every detail was perfect!</p>
+      </div>
+    </div>
+
+    <div class="celebration-card">
+      <img src="cl2.jpg" alt="Client 2" class="card-image">
+      <div class="card-content">
+        <h3 class="card-title">Truly Memorable</h3>
+        <p class="card-text">You made our event unforgettable. The design and support were top-notch.</p>
+      </div>
+    </div>
+
+    <div class="celebration-card">
+      <img src="cl3.jpg" alt="Client 3" class="card-image">
+      <div class="card-content">
+        <h3 class="card-title">Client-Centric Magic</h3>
+        <p class="card-text">We felt heard, valued, and celebrated. Thank you for the incredible journey!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq-section">
+  <h2 class="faq-title">
+    Everything You Need To Know<br />
+    About Funner Events
+  </h2>
+
+  <div class="faq-container">
+    <div class="faq-card active">
+      <div class="faq-question">
+        Can you work with our budget?
+      </div>
+      <div class="faq-answer">
+        Yes, we aim to create memorable experiences at various budget levels. During our initial consultation, we'll discuss your budget and suggest options that maximize value.
+      </div>
+    </div>
+
+    <div class="faq-card">
+      <div class="faq-question">
+        How Far in Advance should I book your Services?
+        <button class="toggle-btn">+</button>
+      </div>
+      <div class="faq-answer">
+        We recommend booking at least 2–3 months in advance to ensure availability and allow time for planning. However, we can accommodate shorter timelines depending on the event.
+      </div>
+    </div>
+
+    <div class="faq-card">
+      <div class="faq-question">
+        Do you handle vendor coordination?
+        <button class="toggle-btn">+</button>
+      </div>
+      <div class="faq-answer">
+        Absolutely! We manage vendor communication, scheduling, and logistics so you can focus on enjoying your event.
+      </div>
+    </div>
+
+    <div class="faq-card">
+      <div class="faq-question">
+        Do you offer customizable event packages?
+        <button class="toggle-btn">+</button>
+      </div>
+      <div class="faq-answer">
+        Yes, we offer flexible packages tailored to your preferences, theme, and guest count. Let’s co-create something unforgettable.
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('.toggle-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.faq-card');
+      card.classList.toggle('active');
+    });
+  });
+</script>
+</body>
+
+
+<footer class="footer">
+  <div class="footer-content">
+
+    <!-- Logo -->
+    <div class="footer-logo">
+      <img src="logo.png" alt="Funner Events Logo">
+    </div>
+
+    <!-- Navigation -->
+    <div class="footer-nav">
+      <h3>Navigation</h3>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Events</a></li>
+        <li><a href="#">Become a Vector</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <!-- Services -->
+    <div class="footer-services">
+      <h3>Services</h3>
+      <ul>
+        <li>Wedding Events</li>
+        <li>Corporate Events</li>
+        <li>Entertainment Events</li>
+        <li>Sports Events</li>
+        <li>Family Events</li>
+      </ul>
+    </div>
+
+    <!-- Photo -->
+    <div class="footer-photo">
+      <img src="footer.jpg" alt="Event Highlight">
+    </div>
+
+    <!-- Contact Info -->
+    <div class="footer-contact">
+      <h3>Contact Us</h3>
+      <p class="contact-subtitle">Get in Touch</p>
+      <p>📍 21, Amman Nagar, RMK Road, Karur-26</p>
+      <p>📞 +91 92155 62145</p>
+      <p>📧 funnerevent.in</p>
+    </div>
+
+    <!-- Social Media -->
+    <div class="footer-social">
+      <h3>Get In Touch</h3>
+      <div class="social-row">
+        <img src="wp1.jpg" alt="WhatsApp">
+        <img src="you.jpg" alt="YouTube">
+        <img src="ins.jpg" alt="Instagram">
+        <img src="face.jpg" alt="Facebook">
+      </div>
+    </div>
+
+  </div>
+</footer>
+</html>

@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Event Navbar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+<style>
+    /* styles.css */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #f5f5f5;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #470841; /* Purple */
+  padding: 0.8rem 2rem;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-size: 1.6rem;
+  color: white;
+  font-weight: 600;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #00ff7f; /* Green hover */
+}
+
+.right-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background-color: #470841;
+  border-radius: 20px;
+  padding: 0.2rem 0.6rem;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  padding: 0.4rem;
+  border-radius: 20px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  color: #6a0dad;
+}
+
+.search-box input::placeholder {
+  color: #470841;
+}
+
+.search-box .icon {
+  color: #6a0dad;
+  margin-left: 0.4rem;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.search-box .icon:hover {
+  color: #00ff7f;
+}
+
+.icon {
+  font-size: 1.2rem;
+  color: white;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.icon:hover {
+  color: #00ff7f;
+}
+
+/* 📱 Responsive Design */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  .right-section {
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+
+  .search-box input {
+    width: 100%;
+  }
+}
+.logo img {
+  height: 150px;
+  width: 150px;
+  object-fit: contain;
+  background-color: transparent;
+}
+
+/* Footer Container */
+.footer {
+  background-color: #470841;
+  color: white;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  font-family: 'Segoe UI', sans-serif;
+  overflow-x: auto;
+}
+
+/* Horizontal Layout */
+.footer-content {
+  display: flex;
+  flex-direction: row;
+  gap: 40px;
+  flex-wrap: nowrap;
+  width: 100%;
+  max-width: 1400px;
+}
+
+/* Logo & Photo */
+.footer-logo img,
+.footer-photo img {
+  width: 100px;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* Section Headings */
+.footer-nav h3,
+.footer-services h3,
+.footer-contact h3,
+.footer-social h3 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  color: #ffb6f2;
+}
+
+/* Lists */
+.footer-nav ul,
+.footer-services ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-nav li,
+.footer-services li {
+  margin: 6px 0;
+}
+
+.footer-nav a {
+  color: white;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-nav a:hover {
+  color: #ffb6f2;
+}
+
+/* Contact Section */
+.footer-contact p {
+  margin: 8px 0;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.contact-subtitle {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #ffb6f2;
+  margin-bottom: 10px;
+}
+
+/* Social Media Icons */
+.footer-social .social-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+  align-items: center;
+}
+
+.footer-social img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.footer-social img:hover {
+  transform: scale(1.1);
+}
+
+/* Responsive Fallback */
+@media (max-width: 1024px) {
+  .footer {
+    flex-wrap: wrap;
+    text-align: center;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .footer-social .social-row {
+    justify-content: center;
+  }
+}
+.image-banner {
+  background-image: url('con1.jpg'); /* Replace with your actual image path */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 100vh; /* Full screen height */
+  width: 100%;
+}
+/* Section Styling */
+.contact-section {
+  padding: 80px 40px;
+  color: #3D0A2F;
+}
+
+/* Heading */
+.contact-heading {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+  color: #3D0A2F;
+}
+
+/* Layout */
+.contact-content {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  color: #3D0A2F;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Left Side Text */
+.contact-left {
+  flex: 1;
+  min-width: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-left p {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.contact-left .highlight {
+  color: blue;
+  font-weight: bold;
+}
+
+/* Form Styling */
+.contact-form {
+  flex: 1;
+  border: 2px #3D0A2F;
+  min-width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  color: #3D0A2F;
+}
+input::placeholder {
+  color: #3D0A2F; /* Change this to any color you like */
+}
+
+input[type="text"] {
+  color: #3D0A2F; /* This changes the typed text color */
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 12px 16px;
+  border: 1px solid #3D0A2F;
+  border-radius: 6px;
+  font-size: 1rem;
+  color: #3D0A2F;
+  width: 80%;
+}
+
+.contact-form textarea {
+  height: 100px;
+  resize: vertical;
+  color: #3D0A2F;
+}
+/* Robot Check */
+.robot-check {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 300px;
+  padding: 12px 16px;
+  border: 2px solid #3D0A2F;
+  border-radius: 8px;
+  font-family: Arial, sans-serif;
+  background-color: #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Checkbox styling */
+.robot-check input[type="checkbox"] {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #3D0A2F;
+  border-radius: 4px;
+  margin-right: 12px;
+  position: relative;
+  cursor: pointer;
+}
+
+.robot-check input[type="checkbox"]:checked {
+  background-color: #4CAF50;
+  border-color: #4CAF50;
+}
+
+.robot-check input[type="checkbox"]:checked::after {
+  content: "✔";
+  position: absolute;
+  top: -2px;
+  left: 3px;
+  font-size: 16px;
+  color: white;
+}
+
+/* Label text */
+.robot-check label {
+  flex-grow: 1;
+  color: #3D0A2F;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* Logo styling */
+.robot-check .logo {
+  width: 60px;
+  height: 40px;
+  background-image: url('robo1.webp');
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+/* Button */
+.contact-form button {
+  background-color: #3D0A2F;
+  border: 2px solid #3D0A2F;
+  color: white;
+  padding: 12px;
+  font-size: 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.contact-form button:hover {
+  background-color: #3D0A2F;
+  color: #fff;
+}
+
+.office-section {
+  padding: 60px 40px;
+  background-color: #f9f9f9;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.office-content {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.office-info {
+  flex: 1;
+  min-width: 280px;
+  color: #3D0A2F;
+}
+
+.office-info h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: #3D0A2F;
+  position: relative;
+}
+
+.office-info .line {
+  width: 190px;
+  height: 3px;
+  background-color: #3D0A2F;
+  margin-bottom: 20px;
+}
+
+
+.office-info p {
+  font-size: 1.1rem;
+  margin: 8px 0;
+}
+
+.office-map {
+  flex: 1;
+  min-width: 320px;
+  text-align: center;
+}
+
+.office-map img {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.office-map button {
+  margin-top: 20px;
+  background-color: #3D0A2F;
+  color: white;
+  padding: 12px 24px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.office-map button:hover {
+  background-color: #2a0823;
+}
+
+</style>
+</head>
+<body>
+  <nav class="navbar">
+       <div class="logo">
+  <img src="logo.png" alt="FUNNER EVENTS Logo" />
+</div>
+    <ul class="nav-links">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="event.html">Events</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="become.html">Become a Vendor</a></li>
+      <li><a href="Cont.html">Contact Us</a></li>
+    </ul>
+    <div class="right-section">
+      <div class="search-box">
+        <input type="text" placeholder="Search..." />
+        <span class="icon">🔍</span>
+      </div>
+<a href="acc.html">
+  <span class="icon">👤</span>
+</a>
+    </div>
+  </nav>
+</body>
+
+<section class="image-banner"></section>
+
+<section class="contact-section">
+  <h1 class="contact-heading">Contact Us</h1>
+
+  <div class="contact-content">
+    <!-- Left Side Text -->
+    <div class="contact-left">
+      <p>
+        Fill out this form and a member of our support team will
+        <span class="highlight">contact you</span>.
+      </p>
+    </div>
+
+    <!-- Right Side Form -->
+    <form class="contact-form">
+      <input type="text" placeholder="Name">
+      <input type="email" placeholder="Email">
+      <input type="tel" placeholder="Mobile No">
+      <textarea placeholder="Message"></textarea>
+
+       <div class="robot-check">
+        <input type="checkbox" id="robot">
+        <label for="robot">I'm not a robot</label>
+        <div class="logo"></div>
+      </div>
+
+      <button type="submit">Contact Us</button>
+    </form>
+  </div>
+</section>
+
+<section class="office-section">
+  <div class="office-content">
+    <!-- Left Side Text -->
+    <div class="office-info">
+      <h2>Our Office</h2>
+      <div class="line"></div> <!-- Decorative line -->
+
+      <p>E-Mail – funnerevent.in</p>
+      <p>Contact – +91 9865321470</p>
+      <p>21, Amman Nagar,</p>
+      <p>RMK Road,</p>
+      <p>Karur – 26</p>
+    </div>
+
+    <!-- Right Side Image and Button -->
+    <div class="office-map">
+      <img src="map.jpg" alt="Office Location">
+      <button>Get Direction</button>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-content">
+
+    <!-- Logo -->
+    <div class="footer-logo">
+      <img src="logo.png" alt="Funner Events Logo">
+    </div>
+
+    <!-- Navigation -->
+    <div class="footer-nav">
+      <h3>Navigation</h3>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Events</a></li>
+        <li><a href="#">Become a Vector</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <!-- Services -->
+    <div class="footer-services">
+      <h3>Services</h3>
+      <ul>
+        <li>Wedding Events</li>
+        <li>Corporate Events</li>
+        <li>Entertainment Events</li>
+        <li>Sports Events</li>
+        <li>Family Events</li>
+      </ul>
+    </div>
+
+    <!-- Photo -->
+    <div class="footer-photo">
+      <img src="footer.jpg" alt="Event Highlight">
+    </div>
+
+    <!-- Contact Info -->
+    <div class="footer-contact">
+      <h3>Contact Us</h3>
+      <p class="contact-subtitle">Get in Touch</p>
+      <p>📍 21, Amman Nagar, RMK Road, Karur-26</p>
+      <p>📞 +91 92155 62145</p>
+      <p>📧 funnerevent.in</p>
+    </div>
+
+    <!-- Social Media -->
+    <div class="footer-social">
+      <h3>Get In Touch</h3>
+      <div class="social-row">
+        <img src="wp1.jpg" alt="WhatsApp">
+        <img src="you.jpg" alt="YouTube">
+        <img src="ins.jpg" alt="Instagram">
+        <img src="face.jpg" alt="Facebook">
+      </div>
+    </div>
+
+  </div>
+</footer>
+</html>

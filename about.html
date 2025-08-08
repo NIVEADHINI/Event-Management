@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Event Navbar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+<style>
+    /* styles.css */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #f5f5f5;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #470841; /* Purple */
+  padding: 0.8rem 2rem;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-size: 1.6rem;
+  color: white;
+  font-weight: 600;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #00ff7f; /* Green hover */
+}
+
+.right-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background-color: #470841;
+  border-radius: 20px;
+  padding: 0.2rem 0.6rem;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  padding: 0.4rem;
+  border-radius: 20px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  color: #6a0dad;
+}
+
+.search-box input::placeholder {
+  color: #470841;
+}
+
+.search-box .icon {
+  color: #6a0dad;
+  margin-left: 0.4rem;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.search-box .icon:hover {
+  color: #00ff7f;
+}
+
+.icon {
+  font-size: 1.2rem;
+  color: white;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.icon:hover {
+  color: #00ff7f;
+}
+
+/* 📱 Responsive Design */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  .right-section {
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+
+  .search-box input {
+    width: 100%;
+  }
+}
+.logo img {
+  height: 150px;
+  width: 150px;
+  object-fit: contain;
+  background-color: transparent;
+}
+
+/* Footer Container */
+.footer {
+  background-color: #470841;
+  color: white;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  font-family: 'Segoe UI', sans-serif;
+  overflow-x: auto;
+}
+
+/* Horizontal Layout */
+.footer-content {
+  display: flex;
+  flex-direction: row;
+  gap: 40px;
+  flex-wrap: nowrap;
+  width: 100%;
+  max-width: 1400px;
+}
+
+/* Logo & Photo */
+.footer-logo img,
+.footer-photo img {
+  width: 100px;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* Section Headings */
+.footer-nav h3,
+.footer-services h3,
+.footer-contact h3,
+.footer-social h3 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  color: #ffb6f2;
+}
+
+/* Lists */
+.footer-nav ul,
+.footer-services ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-nav li,
+.footer-services li {
+  margin: 6px 0;
+}
+
+.footer-nav a {
+  color: white;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-nav a:hover {
+  color: #ffb6f2;
+}
+
+/* Contact Section */
+.footer-contact p {
+  margin: 8px 0;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.contact-subtitle {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #ffb6f2;
+  margin-bottom: 10px;
+}
+
+/* Social Media Icons */
+.footer-social .social-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+  align-items: center;
+}
+
+.footer-social img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.footer-social img:hover {
+  transform: scale(1.1);
+}
+
+/* Responsive Fallback */
+@media (max-width: 1024px) {
+  .footer {
+    flex-wrap: wrap;
+    text-align: center;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .footer-social .social-row {
+    justify-content: center;
+  }
+}
+
+.banner-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1rem;
+  background-color: #fff;
+}
+
+.banner-image {
+  width: 100%;
+  height: 400px;
+  background-image: url('abtban.jpg'); /* Replace with your image path */
+  background-size: cover;
+  background-position: center;
+  border-radius: 12px;
+}
+
+.banner-text {
+  max-width: 800px;
+  margin-top: 1.5rem;
+  color: #3D0A2F;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+.story-section {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3rem 2rem;
+  background-color: #fff;
+  gap: 2rem;
+}
+
+.story-content {
+  flex: 1 1 45%;
+  color: #3D0A2F;
+  text-align: center;
+}
+
+.story-content h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: #3D0A2F;
+}
+
+.story-content p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  font-weight: 500;
+  text-align: center;
+}
+
+.story-image {
+  flex: 1 1 45%;
+  text-align: center;
+}
+
+.story-image img {
+  max-width: 50%;
+  height: 50%;
+  border-radius: 1px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  gap: 80px;
+}
+.banner-section2 {
+  display: flex;
+  justify-content: space-between;
+  background-color: #615e5e;
+  padding: 40px 20px;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.card {
+  flex: 1 1 30%;
+  background: none;
+  display: flex;
+  justify-content: center;
+}
+
+.card-content {
+  text-align: center;
+  max-width: 300px;
+}
+
+.card img {
+  width: 100px;
+  height: 100px;
+  margin-bottom: 20px;
+}
+
+.text-block h3 {
+  color: #FFD700;
+  font-size: 1.4em;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.text-block p {
+  color:white;
+  font-size: 1em;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.clients-section {
+  background-color: #f5f5f5;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.clients-section h2 {
+  font-size: 2em;
+  margin-bottom: 40px;
+  color: #333;
+}
+
+.clients-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.clients-image img {
+  max-width: 400px;
+  height: auto;
+  border-radius: 8px;
+}
+
+.clients-text {
+  max-width: 500px;
+  text-align: left;
+}
+
+.clients-text p {
+  font-size: 1.1em;
+  line-height: 1.6;
+  color: #444;
+  margin: 0;
+}
+</style>
+</head>
+<body>
+  <nav class="navbar">
+       <div class="logo">
+  <img src="logo.png" alt="FUNNER EVENTS Logo" />
+</div>
+    <ul class="nav-links">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="event.html">Events</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="become.html">Become a Vendor</a></li>
+      <li><a href="Cont.html">Contact Us</a></li>
+    </ul>
+    <div class="right-section">
+      <div class="search-box">
+        <input type="text" placeholder="Search..." />
+        <span class="icon">🔍</span>
+      </div>
+     <a href="acc.html">
+  <span class="icon">👤</span>
+</a>
+    </div>
+  </nav>
+
+<section class="banner-section">
+  <div class="banner-image"></div>
+  <div class="banner-text">
+    <p>
+      To act as a reliable and experiential events organisation parent for our valued clients and help them put together successful events with the help of our experience, expertise and undying commitment to high service standard.
+    </p>
+  </div>
+</section>
+
+<section class="story-section">
+  <div class="story-content">
+    <h2>Our Story</h2>
+    <p>
+      At Funner Events, we are committed to going above and beyond to ensure our clients are able to deliver disruptive experiences. We started our journey in the event organisation space over two decades ago. During this time, we have organised delightful events for over 100+ brands.
+    </p>
+  </div>
+  <div class="story-image">
+    <img src="os1.jpg" alt="Dancers performing on stage">
+  </div>
+</section>
+
+<section class="banner-section2">
+  <div class="card">
+    <div class="card-content">
+      <img src="ap1.webp" alt="Never Say Never">
+      <div class="text-block">
+        <h3>To never say never</h3>
+        <p>and do our best to deliver on our promises and our client's requirements.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-content">
+      <img src="ap2.webp" alt="Turnkey Solutions">
+      <div class="text-block">
+        <h3>To provide turnkey solutions</h3>
+        <p>and help out clients navigate through the various aspects of organising successful events.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-content">
+      <img src="ap3.png" alt="Innovate">
+      <div class="text-block">
+        <h3>To continuously innovate</h3>
+        <p>and help our clients put forth their brands message in new and ever-engaging ways.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="clients-section">
+  <h2>Our Clients</h2>
+  <div class="clients-content">
+    <div class="clients-image">
+      <img src="aoc.png" alt="Client Collaboration">
+    </div>
+    <div class="clients-text">
+      <p>
+        Our expertise and commitment to quality have helped us grow in leaps and bounds.
+        Over the past two decades, we have had the pleasure of working with some of the most sought-after brands on the planet:
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-content">
+
+    <!-- Logo -->
+    <div class="footer-logo">
+      <img src="logo.png" alt="Funner Events Logo">
+    </div>
+
+    <!-- Navigation -->
+    <div class="footer-nav">
+      <h3>Navigation</h3>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Events</a></li>
+        <li><a href="#">Become a Vector</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <!-- Services -->
+    <div class="footer-services">
+      <h3>Services</h3>
+      <ul>
+        <li>Wedding Events</li>
+        <li>Corporate Events</li>
+        <li>Entertainment Events</li>
+        <li>Sports Events</li>
+        <li>Family Events</li>
+      </ul>
+    </div>
+    <!-- Photo -->
+    <div class="footer-photo">
+      <img src="footer.jpg" alt="Event Highlight">
+    </div>
+
+    <!-- Contact Info -->
+    <div class="footer-contact">
+      <h3>Contact Us</h3>
+      <p class="contact-subtitle">Get in Touch</p>
+      <p>📍 21, Amman Nagar, RMK Road, Karur-26</p>
+      <p>📞 +91 92155 62145</p>
+      <p>📧 funnerevent.in</p>
+    </div>
+
+    <!-- Social Media -->
+    <div class="footer-social">
+      <h3>Get In Touch</h3>
+      <div class="social-row">
+        <img src="wp1.jpg" alt="WhatsApp">
+        <img src="you.jpg" alt="YouTube">
+        <img src="ins.jpg" alt="Instagram">
+        <img src="face.jpg" alt="Facebook">
+      </div>
+    </div>
+
+  </div>
+</footer>
+</html>
